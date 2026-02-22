@@ -3,9 +3,9 @@ theme: default
 title: Analytics and AI for Personalized Reading
 info: |
   Analytics and AI for Personalized Reading
-  Langdon Holmes, Wesley Morris, and Scott Crossley
+  Langdon Holmes
   LEAR Lab · Vanderbilt University
-author: Langdon Holmes, Wesley Morris, and Scott Crossley
+author: Langdon Holmes
 transition: slide-left
 mdc: true
 ---
@@ -14,19 +14,19 @@ mdc: true
 
 How Data Revolutionizes Learning with Intelligent Textbooks
 
-Langdon Holmes, Wesley Morris, and Scott Crossley
+Langdon Holmes
 
 LEAR Lab · Vanderbilt University
 
 <div class="abs-br m-6">
-  <img src="/images/aialoe-logo.png" class="h-12" />
+  <img src="/images/itell-logo-1.png" class="h-12" />
 </div>
 
 ---
 layout: fact
 ---
 
-# 500K+
+# 50K+
 
 summaries scored in iTELL to date
 
@@ -270,7 +270,7 @@ Business-law looks a little wonky too. Takes a while to get to 80%.
 
 <v-clicks>
 
-- Recent re-attempts weighted less; first attempts weighted most
+- Recent attempts weighted more
 - Decay parameter controls how quickly old scores lose influence
 - This produces more stable and pedagogically valid thresholds
 
