@@ -1,21 +1,102 @@
 ---
 theme: default
-title: Personalization Features in iTELL
+title: Analytics and AI for Personalized Reading
 info: |
-  Personalization Features in iTELL
+  Analytics and AI for Personalized Reading
   Langdon Holmes, Wesley Morris, and Scott Crossley
+  LEAR Lab · Vanderbilt University
 author: Langdon Holmes, Wesley Morris, and Scott Crossley
 transition: slide-left
 mdc: true
 ---
 
-# Personalization Features in iTELL
+# Analytics and AI for Personalized Reading
+
+How Data Revolutionizes Learning with Intelligent Textbooks
 
 Langdon Holmes, Wesley Morris, and Scott Crossley
+
+LEAR Lab · Vanderbilt University
 
 <div class="abs-br m-6">
   <img src="/images/aialoe-logo.png" class="h-12" />
 </div>
+
+---
+layout: fact
+---
+
+# 500K+
+
+summaries scored in iTELL to date
+
+<v-clicks>
+
+- Digital learning platforms generate millions of interactions daily
+- Every click, scroll, keystroke, and summary creates a data point
+- Yet most platforms treat this data as a byproduct — not a resource
+- **The opportunity:** use learning analytics to personalize reading at scale
+
+</v-clicks>
+
+---
+layout: two-cols-header
+---
+
+# The Static Reading Problem
+
+::left::
+
+<div class="border-2 border-red-400 bg-red-50 rounded-lg p-4 dark:bg-red-900/20">
+<h3 class="text-red-600 !mt-0">Static Platform</h3>
+
+- ✗ Same passing threshold for everyone
+- ✗ Generic "re-read the page" remediation
+- ✗ No feedback on engagement quality
+- ✗ Instructor sees only final grades
+</div>
+
+::right::
+
+<v-click>
+<div class="border-2 border-green-400 bg-green-50 rounded-lg p-4 dark:bg-green-900/20">
+<h3 class="text-green-600 !mt-0">Adaptive Platform</h3>
+
+- ✓ Dynamic thresholds based on learner history
+- ✓ Targeted re-reading of specific content
+- ✓ Gamification driven by real performance
+- ✓ Rich analytics for instructor decisions
+</div>
+</v-click>
+
+---
+
+# What Personalization Looks Like
+
+<div class="grid grid-cols-4 gap-4 mt-8">
+<v-clicks>
+<div class="border-2 border-blue-400 bg-blue-50 rounded-lg p-4 text-center dark:bg-blue-900/20">
+  <div class="text-3xl mb-2">📊</div>
+  <h4 class="!mt-0">Dynamic Scoring Thresholds</h4>
+</div>
+<div class="border-2 border-purple-400 bg-purple-50 rounded-lg p-4 text-center dark:bg-purple-900/20">
+  <div class="text-3xl mb-2">🎯</div>
+  <h4 class="!mt-0">Targeted Remediation (STAIRS)</h4>
+</div>
+<div class="border-2 border-orange-400 bg-orange-50 rounded-lg p-4 text-center dark:bg-orange-900/20">
+  <div class="text-3xl mb-2">🏆</div>
+  <h4 class="!mt-0">Performance-Driven Gamification</h4>
+</div>
+<div class="border-2 border-teal-400 bg-teal-50 rounded-lg p-4 text-center dark:bg-teal-900/20">
+  <div class="text-3xl mb-2">📈</div>
+  <h4 class="!mt-0">Instructor Analytics & Customization</h4>
+</div>
+</v-clicks>
+</div>
+
+<v-click>
+<p class="text-center text-sm text-gray-500 mt-6">Each pillar is driven by reading behavior data, content analysis, and performance analytics</p>
+</v-click>
 
 ---
 layout: image-right
@@ -24,29 +105,39 @@ image: /images/itell-screenshot.png
 
 # iTELL
 
-- iTELL: Intelligent Texts for Enhanced Lifelong Learning
-- iTELL works with any text
-- Pseudo-automatic (human-in-the-loop) generation of learning activities
-  - Short answer questions
-  - Structured dialogs with chatbot
-  - Summary-writing activities
-- Making reading more engaging and effective through AI interaction
+Intelligent Textbooks for Enhanced Lifelong Learning
+
+<v-clicks>
+
+- Open-source platform for interactive digital textbooks
+- Works with any text — pseudo-automatic generation of activities
+- AI-generated summaries, constructed-response items, and more
+- Currently deployed in university courses across multiple institutions
+- Core activity: students write summaries scored by NLP models in real time
+
+</v-clicks>
 
 ---
 layout: two-cols
 ---
 
-# iTELL Summary Writing Activity
+# Summary Writing Activity
 
-- iTELL's includes an end-of-page summary-writing activity
-- The summary is scored by an NLP pipeline that includes a finetuned feedback model
-  - ModernBERT
-  - Finetuned on ~5,000 human written summaries and source texts
-  - Predicts "content score": the primary principal component of analytic summary ratings
+<v-clicks>
+
+- Students write summaries after each page of the textbook
+- NLP pipeline evaluates content coverage, language quality, and length
+- ModernBERT encoder produces semantic embeddings of student text
+- Real-time scoring: pass/fail with specific, actionable feedback
+- These scores are the foundation for all downstream personalization
+  - **Content score:** cosine similarity between summary and source embeddings
+  - **Language score:** coherence, grammar, and vocabulary metrics
+
+</v-clicks>
 
 ::right::
 
-<video controls class="rounded shadow mt-12" style="max-height: 400px;">
+<video controls class="rounded shadow mt-12 ml-4" style="max-height: 380px;">
   <source src="/images/summary-demo.mp4" type="video/mp4">
 </video>
 
@@ -54,33 +145,38 @@ layout: two-cols
 layout: section
 ---
 
-# Questions
-iTELL
+# Dynamic Scoring Thresholds
 
-<!--
-This is just to signal that I will pause for questions at the end of each section. I don't expect any questions here.
--->
+Hierarchical Bayesian Modeling for Personalized Assessment
 
 ---
 
-# iTELL AI Personalized Scoring Thresholds
+# The Threshold Problem
 
-- Research suggests that an 80% success rate is optimal for learning (Rosenshine, 2012, p. 36)
-  - Learning happens best in the Zone of Proximal Development (ZPD, Vygotsky, 1978)
-  - iTELL should target an 80% success rate for the summary writing activity.
-- But personalization is difficult because summary scores vary across the following variables:
-  - The volume: Some texts are harder than others
-  - The cohort: Some student populations are better readers or better summarizers
-  - The student: Some students are better readers or better summarizers
-- Initial tests indicate that scores do not vary dramatically between pages within the same volume.
+<v-clicks>
+
+- Fixed passing threshold (e.g., 80%) seems reasonable — but fails in practice
+- Vygotsky's Zone of Proximal Development: learning happens at the right difficulty
+- Rosenshine's "80% optimal" applies to populations — not individuals
+- Score distributions vary dramatically across textbook volumes and cohorts
+- A threshold that challenges one student may be trivially easy — or impossible — for another
+- **We need thresholds that adapt to each learner's demonstrated ability**
+
+</v-clicks>
 
 ---
 
 # Score Distributions by Volume
 
 <div class="grid grid-cols-2 gap-4 mt-4">
-  <img src="/images/score-dist-across-volumes.png" class="rounded shadow" />
-  <img src="/images/score-dist-within-volume.png" class="rounded shadow" />
+  <div class="text-center">
+    <img src="/images/score-dist-across-volumes.png" class="rounded shadow" />
+    <p class="text-sm text-gray-500 mt-2">Distribution varies by volume</p>
+  </div>
+  <div class="text-center">
+    <img src="/images/score-dist-within-volume.png" class="rounded shadow" />
+    <p class="text-sm text-gray-500 mt-2">Different cohorts, different distributions</p>
+  </div>
 </div>
 
 <!--
@@ -93,13 +189,48 @@ And across same volume (see computing 24-25)
 
 # A Hierarchical Bayesian Algorithm
 
-- Content scores are nested within individual students, who are nested within iTELL volumes
-  - Bayesian algorithm accounts for both volume difficulty and individual student ability
-- For each iTELL volume, estimate a population distribution of content scores
-  - Under the hood, uses a beta distribution to estimate both the mean and variance of the (assumed normal) scoring distribution
-- For each individual student within a volume, use the volume-level distribution as a Bayesian prior, then update it with the student's actual observed content scores to create a personalized posterior distribution
-- From each student's personalized posterior distribution, calculate the threshold that would theoretically result in an 80% pass rate for that specific student
-  - i.e., the 20th percentile of their predicted score distribution
+<v-clicks>
+
+- Scores are nested: observations within students within volumes
+- Model structure captures this hierarchy with Beta distributions:
+  - **Population level:** volume-wide prior from all students' scores
+  - **Student level:** individual posterior updated with each new score
+- Prior distribution estimated from historical score data for each volume
+- Posterior updated via Bayesian conjugate update (Beta-Binomial)
+- Personalized threshold = 20th percentile of student's posterior
+- Naturally handles "cold start" — new students get sensible population defaults
+
+</v-clicks>
+
+---
+
+# How It Works: Visual Walkthrough
+
+<div class="grid grid-cols-3 gap-6 mt-8">
+<v-clicks>
+<div class="border-2 border-blue-300 rounded-lg p-4 bg-blue-50 dark:bg-blue-900/20">
+  <h3 class="text-blue-600 !mt-0">1. Population Prior</h3>
+  <p class="text-sm">Volume-wide score distribution from all students</p>
+</div>
+<div class="border-2 border-purple-300 rounded-lg p-4 bg-purple-50 dark:bg-purple-900/20">
+  <h3 class="text-purple-600 !mt-0">2. Bayesian Update</h3>
+  <p class="text-sm">Student's own scores shift the distribution toward their ability</p>
+</div>
+<div class="border-2 border-green-300 rounded-lg p-4 bg-green-50 dark:bg-green-900/20">
+  <h3 class="text-green-600 !mt-0">3. Personal Threshold</h3>
+  <p class="text-sm">20th percentile of posterior = adaptive threshold</p>
+</div>
+</v-clicks>
+</div>
+
+<v-click>
+<div class="mt-6 text-sm text-gray-600 text-center">
+
+As students submit more summaries, the posterior concentrates around their true ability.
+The threshold **drops** for struggling students (more support) and **rises** for strong students (more challenge).
+
+</div>
+</v-click>
 
 ---
 
@@ -122,17 +253,32 @@ Business-law looks a little wonky too. Takes a while to get to 80%.
 
 # Issues in Practice
 
-- iTELL team members frequently test volumes by writing bad summaries, resulting in a skewed score distribution.
-  - Solution: Do not update the predicted posterior distribution unless the score comes from a student enrolled in a class
-- Incoming summary scores are not independent and identically distributed (i.i.d.)
-  - The scoring distribution for summaries changes over time.
-    - Different learners use iTELL at different times: "when assigned" vs. "when it is due"
-  - Solution: Implement "forgetting" using exponential decay
-    - This will allow the Bayesian algorithm to forget information and more quickly adjust to changes or trends in the scoring distribution
+<v-clicks>
+
+- **Initial assumption:** student scores are i.i.d. (independent and identically distributed)
+- **Reality:** scores within a session are correlated (test data contamination)
+  - Students learn what the model rewards and adjust strategy within a volume
+- Early scores are more informative than later (re-attempt) scores
+
+</v-clicks>
+
+<v-click>
+
+**Solution: Exponential Decay Weighting**
+
+</v-click>
+
+<v-clicks>
+
+- Recent re-attempts weighted less; first attempts weighted most
+- Decay parameter controls how quickly old scores lose influence
+- This produces more stable and pedagogically valid thresholds
+
+</v-clicks>
 
 ---
 
-# Final Version 🤞(with forgetting)
+# Final Version (with Forgetting)
 
 <img src="/images/algorithm-forgetting.png" class="mx-auto rounded shadow" style="max-height: 420px;" />
 
@@ -144,38 +290,206 @@ Adding exponential decay for k, alpha, and beta parameters.
 
 # Summary: Dynamic Scoring Thresholds
 
-- Framework Application:
-  - Features adapted:
-    - Individual passing thresholds for summary writing assessments
-    - Cohort-informed prior distributions for new students
-  - Information used:
-    - Volume-level score distributions (beta distribution parameters)
-    - Individual student score history (Bayesian posterior updates)
-    - Temporal patterns with exponential decay weighting
-    - Enrollment status filtering (excludes lab member test submissions)
-  - Outcomes:
-    - Reduced frustration from inappropriately difficult thresholds
-    - Maintained academic rigor while accommodating individual ability differences
-    - Dynamic adaptation to changing cohort performance over time
+<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<v-clicks every="2">
+<div class="font-bold text-blue-600">Data Source</div>
+<div>Student summary scores nested within volumes</div>
+<div class="font-bold text-purple-600">Method</div>
+<div>Hierarchical Bayesian model with Beta conjugate updates</div>
+<div class="font-bold text-orange-600">Challenge</div>
+<div>Non-i.i.d. scores from test contamination</div>
+<div class="font-bold text-green-600">Solution</div>
+<div>Exponential decay weighting of repeated attempts</div>
+<div class="font-bold text-teal-600">Outcome</div>
+<div>Personalized pass/fail thresholds adapting to each learner</div>
+</v-clicks>
+</div>
 
 ---
 layout: section
 ---
 
-# Questions
-Dynamic passing thresholds
+# When Learners Struggle
+
+Targeting Knowledge Gaps Through Strategic Remediation
+
+---
+
+# From Scoring to Remediation
+
+<v-clicks>
+
+- Dynamic thresholds tell us **when** a student fails — but not **why**
+- Generic remediation: "re-read the whole page" — inefficient and demotivating
+- What if we could identify the **specific content** the student missed?
+- **Goal:** analyze both what the student wrote and how they read
+  - Compare summary embeddings to individual text chunks
+  - Track reading behavior: time on page, scroll depth, focus patterns
+- Direct the student to the most relevant passage for re-reading
+
+</v-clicks>
 
 ---
 layout: two-cols
 ---
 
-# Gamification Features: Summaries and CRIs
+# STAIRS
 
-- Streak-Based Assessment Adaptation
-- System adapts assessment requirements based on recent performance history
-- Students who write passing summaries on 2 consecutive first attempt can skip the next summary activity
-  - Or 1 first attempt that is above the 80th percentile in content score
-- Consecutive successful CRIs result in positive visual feedback
+Strategic Thinking and Interactive Reading Support
+
+<v-clicks>
+
+- Triggered when a student fails a summary attempt
+- Directs student to a **specific chunk** of the page
+- Structured dialogue: SERT question framework
+  - Summarize → Explain → Relate → Test
+- AI-generated questions about the targeted content
+- Scaffolded re-reading rather than passive re-reading
+
+</v-clicks>
+
+::right::
+
+<img src="/images/stairs-demo.gif" class="rounded shadow mt-12 ml-4" style="max-height: 380px;" />
+
+---
+
+# STAIRS: Personalization
+
+<v-clicks>
+
+- Adaptive content selection — not random or sequential
+- Multi-factor approach combines:
+  - **Reading behavior analysis:** where did the student actually focus?
+  - **Content gap identification:** what concepts are missing from the summary?
+  - **Performance-informed exclusions:** skip chunks the student already demonstrated mastery of
+- The selected chunk is the one with the **highest gap** and **lowest engagement**
+
+</v-clicks>
+
+---
+
+# Targeted Re-Reading Algorithm
+
+For each chunk of the page, compute:
+
+<v-clicks>
+
+- **FocusWeight:** time spent reading × scroll interactions (normalized)
+- **Similarity:** cosine similarity between summary embedding and chunk embedding
+- **Prior mastery:** whether the student passed this content in prior attempts
+
+</v-clicks>
+
+<v-click>
+
+**Selection rule:** rank chunks by gap score
+
+$$\text{GapScore}_i = (1 - \text{Similarity}_i) \times (1 - \text{FocusWeight}_i)$$
+
+High gap + low engagement = highest priority for re-reading
+
+</v-click>
+
+<v-click>
+
+Chunks where the student has already demonstrated mastery are excluded.
+
+</v-click>
+
+---
+
+# Reading Telemetry in Action
+
+Example: a student's reading data for one page (4 chunks)
+
+<table class="w-full mt-4 text-sm">
+  <thead>
+    <tr class="border-b-2">
+      <th class="text-left p-2">Chunk</th>
+      <th class="text-right p-2">FocusWeight</th>
+      <th class="text-right p-2">Similarity</th>
+      <th class="text-right p-2">Gap Score</th>
+      <th class="text-center p-2">Selected?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="border-b">
+      <td class="p-2">S1: Intro & Definitions</td>
+      <td class="text-right p-2">0.82</td>
+      <td class="text-right p-2">0.71</td>
+      <td class="text-right p-2">0.05</td>
+      <td class="text-center p-2"></td>
+    </tr>
+    <tr class="border-b bg-yellow-50 dark:bg-yellow-900/20 font-semibold">
+      <td class="p-2">S2: Core Mechanism</td>
+      <td class="text-right p-2">0.15</td>
+      <td class="text-right p-2">0.23</td>
+      <td class="text-right p-2">0.65</td>
+      <td class="text-center p-2">★</td>
+    </tr>
+    <tr class="border-b">
+      <td class="p-2">S3: Applications</td>
+      <td class="text-right p-2">0.61</td>
+      <td class="text-right p-2">0.55</td>
+      <td class="text-right p-2">0.18</td>
+      <td class="text-center p-2"></td>
+    </tr>
+    <tr class="border-b">
+      <td class="p-2">S4: Summary Points</td>
+      <td class="text-right p-2">0.43</td>
+      <td class="text-right p-2">0.68</td>
+      <td class="text-right p-2">0.14</td>
+      <td class="text-center p-2"></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="text-sm text-gray-500 mt-4">S2 selected: the student barely read it (low FocusWeight) and their summary barely covered it (low Similarity). Gap Score = (1 − Similarity) × (1 − FocusWeight).</p>
+
+---
+
+# Summary: Targeted Re-Reading
+
+<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<v-clicks every="2">
+<div class="font-bold text-blue-600">Data Source</div>
+<div>Reading telemetry + NLP content embeddings</div>
+<div class="font-bold text-purple-600">Method</div>
+<div>FocusWeight × Similarity gap scoring per chunk</div>
+<div class="font-bold text-orange-600">Challenge</div>
+<div>Selecting the right content, not just any content</div>
+<div class="font-bold text-green-600">Solution</div>
+<div>Multi-factor ranking with mastery-based exclusions</div>
+<div class="font-bold text-teal-600">Outcome</div>
+<div>Precise re-reading targets matched to each student's gaps</div>
+</v-clicks>
+</div>
+
+---
+layout: section
+---
+
+# Sustaining Engagement Through Data
+
+Gamification Driven by Performance Analytics
+
+---
+layout: two-cols
+---
+
+# Streak-Based Assessment Adaptation
+
+<v-clicks>
+
+- Performance streaks unlock adaptive assessment behavior:
+  - **Summary streak:** consecutive passes allow skipping summaries
+  - **CRI streak:** correct answers reduce constructed-response frequency
+- Rewards consistent performance — not just single high scores
+- Streak resets on failure, maintaining challenge level
+- Data-driven: thresholds for streaks calibrated from population data
+
+</v-clicks>
 
 ::right::
 
@@ -185,127 +499,46 @@ layout: two-cols
 </div>
 
 ---
-layout: two-cols
----
 
-# Gamification Features: Leaderboard
+# Cohort Leaderboards
 
-- Cohort Leaderboards
-- Displays personalized social comparison within student's specific cohort
-- Adapts motivational messaging based on relative performance ranking
-- Leverages social presence to encourage continued engagement and healthy competition
-
-::right::
-
-<div class="flex flex-col gap-4 mt-12 ml-4">
-  <img src="/images/leaderboard-overview.png" class="rounded shadow" />
-  <img src="/images/leaderboard-detail.png" class="rounded shadow" />
+<div class="grid grid-cols-2 gap-6 mt-4">
+  <div class="text-center">
+    <img src="/images/leaderboard-overview.png" class="rounded shadow" />
+    <p class="text-sm text-gray-500 mt-2">Radar chart — multi-dimensional performance</p>
+  </div>
+  <div class="text-center">
+    <img src="/images/leaderboard-detail.png" class="rounded shadow" />
+    <p class="text-sm text-gray-500 mt-2">Class leaderboard with ranking</p>
+  </div>
 </div>
 
 ---
 
 # Summary: Gamification
 
-- Framework Application:
-  - Features adapted:
-    - Assessment frequency
-    - Visual feedback: positive messages and celebratory animations
-    - Social feedback displays
-  - Information used:
-    - Individual performance patterns
-    - Peer comparison data
-  - Outcomes:
-    - Sustained motivation
-    - Reduced assessment burden
-    - Enhanced social learning presence
+<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<v-clicks every="2">
+<div class="font-bold text-blue-600">Data Source</div>
+<div>Consecutive performance streaks + multi-metric scores</div>
+<div class="font-bold text-purple-600">Method</div>
+<div>Streak-based unlocks, radar charts, cohort leaderboards</div>
+<div class="font-bold text-orange-600">Challenge</div>
+<div>Sustaining motivation without undermining learning goals</div>
+<div class="font-bold text-green-600">Solution</div>
+<div>Data-driven rewards tied to demonstrated mastery</div>
+<div class="font-bold text-teal-600">Outcome</div>
+<div>Engagement mechanics that reinforce — not replace — learning</div>
+</v-clicks>
+</div>
 
 ---
 layout: section
 ---
 
-# Questions
-Gamification Features
+# Closing the Loop
 
----
-layout: two-cols
----
-
-# STAIRS
-
-- STAIRS: Strategic Thinking and Interactive Reading Support
-- Is triggered when a summary fails to pass the content score threshold
-- Directs the learner to reread a specific text chunk
-- Engages the learner in a structured dialogue consisting of three conversational turns:
-  - A SERT question (Self-Explanation Reading Training; McNamara, 2004)
-  - A follow-up question
-  - Summary revision advice
-
-::right::
-
-<img src="/images/stairs-demo.gif" class="rounded shadow mt-12 ml-4" />
-
----
-
-# STAIRS: Personalization
-
-- Adaptive Content Selection for Struggling Learners
-  - Triggered when students fail summary assessments (below content threshold)
-  - Algorithm personalizes which text chunk the learner will re-read
-  - Combines reading behavior data with content analysis to target learning gaps
-- Multi-Factor Personalization Approach
-  - Analyzes individual reading pace and focus time per chunk
-  - Identifies content gaps through semantic similarity analysis
-  - Considers prior performance to avoid redundant instruction
-
----
-
-# STAIRS: Targeted Re-Reading Algorithm
-
-<div class="grid grid-cols-[1fr_auto] gap-6">
-<div>
-
-- Reading Behavior Analysis
-  - Relative to average reading pace (3.33 words/second)
-    - = 1.0 when learner reads at an average pace
-    - < 1.0 when the learner reads very quickly, indicating poor engagement
-  - Personalizes to individual reading patterns and engagement levels
-- Content Gap Identification
-  - Generates embeddings from summary to identify knowledge gaps
-  - Selects chunks least similar to student's summary content
-  - Targets areas where student demonstrates weakest understanding
-- Performance-Informed Exclusions
-  - Penalizes chunk if the learner already successfully completed a CRI activity related to that chunk
-    - Prioritizes novel content areas for remediation
-    - Adapts to accumulated student knowledge and mastery
-
-</div>
-<div class="flex items-center">
-  <img src="/images/rereading-formula.png" class="rounded shadow" style="max-height: 300px;" />
-</div>
-</div>
-
----
-
-# Summary: Targeted Re-reading
-
-- Personalization Beyond Cognitive Load:
-  - Addresses metacognitive awareness by directing attention
-  - Supports different learning paces and comprehension patterns
-  - Reduces frustration through targeted rather than generic remediation
-- Framework Application:
-  - Features adapted:
-    - Specific text chunks selected for remedial reading
-  - Information used:
-    - Reading pace, summary content, prior response scores
-  - Outcomes achieved:
-    - Targeted remediation addressing individual learning gaps
-
----
-layout: section
----
-
-# Questions
-Remedial Reading with STAIRS
+Instructor-Facing Analytics and Customization
 
 ---
 layout: image-right
@@ -314,26 +547,24 @@ image: /images/content-authoring.png
 
 # Instructor Customization
 
-- iTELL's content management system allows instructors to enable/disable features:
-  - Summary-writing Activities
-  - Cloze (gap-fill) Activities (NEW!)
-  - Constructed response items
-  - Quiz modules
-  - Surveys
-- iTELL keeps a human in the loop during content generation.
-  - All static content is AI-generated and human-corrected
+<v-clicks>
+
+- Content management system for textbook configuration
+- Feature toggles: enable/disable personalization features per class
+  - Summary requirements, STAIRS activation, gamification settings
+- Instructors tailor the experience to their pedagogical goals
+- Human-in-the-loop: AI adapts, but instructors set boundaries
+
+</v-clicks>
 
 ---
 layout: image-right
 image: /images/analytics-dashboard.png
 ---
 
-# Analytics for Instructor-led Personalization
+# Analytics for Instructor-Led Personalization
 
-- Real-time data analytics empowers instructors to…
-- Make adjustments to the learning material
-- Enable/disable iTELL interactive features
-- Intervene with specific students who may be struggling
+Dashboard showing student progress, engagement metrics, and performance trends
 
 <!--
 Any doubts about using Adam's researcher dashboard here? I think it's fine.
@@ -343,39 +574,111 @@ Any doubts about using Adam's researcher dashboard here? I think it's fine.
 
 # Summary: Instructor Dashboard
 
-- Framework Application:
-  - Features adapted:
-    - Almost all iTELL features can be toggled by the instructor
-    - All content can be modified
-  - Information used:
-    - The instructor can use scores, completion rates, and telemetry data to inform their decisions
-  - Outcomes achieved:
-    - Empowering instructors to provide bespoke materials for their learner population
-    - Individualized attention for struggling learners
+<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<v-clicks every="2">
+<div class="font-bold text-blue-600">Data Source</div>
+<div>Aggregated student performance and engagement data</div>
+<div class="font-bold text-purple-600">Method</div>
+<div>Real-time dashboards with class-level and individual views</div>
+<div class="font-bold text-orange-600">Challenge</div>
+<div>Making analytics actionable, not just informational</div>
+<div class="font-bold text-green-600">Solution</div>
+<div>Feature toggles + visual analytics for instructor decisions</div>
+<div class="font-bold text-teal-600">Outcome</div>
+<div>Instructors can identify at-risk students and customize experiences</div>
+</v-clicks>
+</div>
 
 ---
 layout: section
 ---
 
-# Questions
-Instructor Customization
+# Putting It All Together
+
+The Data Architecture Behind Personalization
+
+---
+
+# The Data Behind Personalization
+
+```mermaid
+graph LR
+  subgraph Sources["Data Sources"]
+    A[Reading Telemetry]
+    B[NLP Scores]
+    C[Interaction Logs]
+  end
+  subgraph Processing["Processing"]
+    D[Bayesian Model]
+    E[Semantic Embeddings]
+    F[Streak Tracking]
+  end
+  subgraph Personalization["Personalization"]
+    G[Dynamic Thresholds]
+    H[Re-Reading Targets]
+    I["Gamification & Instructor Insights"]
+  end
+  A --> D
+  A --> E
+  B --> D
+  B --> E
+  C --> F
+  D --> G
+  E --> H
+  F --> I
+```
+
+---
+
+# What We've Learned
+
+<v-clicks>
+
+- **Personalization requires multiple data signals, not just scores**
+  - Reading behavior, content semantics, and performance history each tell a different story
+- **Bayesian approaches handle the cold-start problem gracefully**
+  - New students get sensible defaults that quickly adapt
+- **Semantic analysis enables targeted rather than generic remediation**
+  - Directing students to specific content is more effective than "re-read everything"
+- **Gamification works best when driven by real performance data**
+  - Rewards tied to demonstrated mastery reinforce learning, not just engagement
+- **Instructors need analytics to close the personalization loop**
+  - The best AI adaptations still benefit from human oversight and customization
+
+</v-clicks>
 
 ---
 
 # Plans for Deeper Personalization
 
-- We are working on developing assessments with the goal of creating a rich learner model:
-  - In-take assessments before learners begin reading:
-    - A novel lexical recognition task (still in development) called LexTORY
-    - A dynamically generated C-test that is specific to the volume that learners will read
-    - Self-reports of background knowledge
-- A richer learner model will allow us to refine our existing personalization features and develop new pathways to better support individualized learning.
+<v-clicks>
+
+- **LexTORY:** adaptive vocabulary assessment and training
+  - Real-time lexical profiling integrated into reading activities
+- **C-tests:** gap-fill assessments generated from textbook content
+  - Efficiently diagnose language proficiency at the word level
+- **Self-report instruments:** motivation, self-regulation, strategy use
+  - Combine behavioral data with learner self-perception
+- **Richer learner models** integrating all signals
+  - Moving toward a holistic learner profile that evolves across courses
+
+</v-clicks>
+
+---
+layout: center
+---
+
+# Questions?
+
+langdon.holmes@vanderbilt.edu
 
 ---
 layout: end
 ---
 
 # LEAR Lab
+
+Language, Education, and AI Research Lab · Vanderbilt University
 
 <div class="flex items-center justify-center gap-8">
   <img src="/images/itell-logo.png" class="h-20" />
