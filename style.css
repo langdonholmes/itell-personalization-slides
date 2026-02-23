@@ -1,0 +1,28 @@
+/* Color accents for apple-basic theme */
+
+:root {
+  --slidev-theme-primary: #2563eb;
+}
+
+/* Section divider slides: subtle blue accent */
+.slidev-layout.section {
+  border-left: 6px solid #2563eb;
+  padding-left: 3rem;
+}
+
+.slidev-layout.section h1 {
+  color: #1e40af;
+}
+
+.dark .slidev-layout.section h1 {
+  color: #60a5fa;
+}
+
+/* Fact layout: highlight the big number */
+.slidev-layout.fact h1 {
+  color: #2563eb;
+}
+
+.dark .slidev-layout.fact h1 {
+  color: #60a5fa;
+}

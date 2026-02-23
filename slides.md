@@ -1,5 +1,5 @@
 ---
-theme: default
+theme: apple-basic
 title: Analytics and AI for Personalized Reading
 info: |
   Analytics and AI for Personalized Reading
@@ -8,6 +8,10 @@ info: |
 author: Langdon Holmes
 transition: slide-left
 mdc: true
+fonts:
+  sans: Inter
+  mono: Fira Code
+  provider: google
 ---
 
 # Analytics and AI for Personalized Reading
@@ -19,7 +23,7 @@ Langdon Holmes
 LEAR Lab · Vanderbilt University
 
 <div class="abs-br m-6">
-  <img src="/images/itell-logo-1.png" class="h-12" />
+  <img src="/images/itell-logo.png" class="h-12" />
 </div>
 
 ---
@@ -47,25 +51,29 @@ layout: two-cols-header
 
 ::left::
 
-<div class="border-2 border-red-400 bg-red-50 rounded-lg p-4 dark:bg-red-900/20">
+<div class="border-2 border-red-400 bg-red-50 rounded-lg p-4 mr-2 dark:bg-red-900/20">
 <h3 class="text-red-600 !mt-0">Static Platform</h3>
 
-- ✗ Same passing threshold for everyone
-- ✗ Generic "re-read the page" remediation
-- ✗ No feedback on engagement quality
-- ✗ Instructor sees only final grades
+<ul style="list-style: none; margin-left: 0; padding-left: 0;">
+<li class="!pl-0 !ml-0">✗ Same passing threshold for everyone</li>
+<li class="!pl-0 !ml-0">✗ Generic "re-read the page" remediation</li>
+<li class="!pl-0 !ml-0">✗ No feedback on engagement quality</li>
+<li class="!pl-0 !ml-0">✗ Instructor sees only final grades</li>
+</ul>
 </div>
 
 ::right::
 
 <v-click>
-<div class="border-2 border-green-400 bg-green-50 rounded-lg p-4 dark:bg-green-900/20">
+<div class="border-2 border-green-400 bg-green-50 rounded-lg p-4 ml-2 dark:bg-green-900/20">
 <h3 class="text-green-600 !mt-0">Adaptive Platform</h3>
 
-- ✓ Dynamic thresholds based on learner history
-- ✓ Targeted re-reading of specific content
-- ✓ Gamification driven by real performance
-- ✓ Rich analytics for instructor decisions
+<ul style="list-style: none; margin-left: 0; padding-left: 0;">
+<li class="!pl-0 !ml-0">✓ Dynamic thresholds based on learner history</li>
+<li class="!pl-0 !ml-0">✓ Targeted re-reading of specific content</li>
+<li class="!pl-0 !ml-0">✓ Gamification driven by real performance</li>
+<li class="!pl-0 !ml-0">✓ Rich analytics for instructor decisions</li>
+</ul>
 </div>
 </v-click>
 
@@ -118,6 +126,14 @@ Intelligent Textbooks for Enhanced Lifelong Learning
 </v-clicks>
 
 ---
+layout: center
+---
+
+# Live Demo
+
+<a href="https://demo.itell.ai" target="_blank" class="text-2xl">demo.itell.ai ↗</a>
+
+---
 layout: two-cols
 ---
 
@@ -126,10 +142,8 @@ layout: two-cols
 <v-clicks>
 
 - Students write summaries after each page of the textbook
-- NLP pipeline evaluates content coverage, language quality, and length
-- ModernBERT encoder produces semantic embeddings of student text
-- Real-time scoring: pass/fail with specific, actionable feedback
-- These scores are the foundation for all downstream personalization
+- ModernBERT-based NLP pipeline evaluates content coverage, language, and length
+- Real-time pass/fail scoring with actionable feedback drives all downstream personalization
   - **Content score:** cosine similarity between summary and source embeddings
   - **Language score:** coherence, grammar, and vocabulary metrics
 
@@ -224,7 +238,7 @@ And across same volume (see computing 24-25)
 </div>
 
 <v-click>
-<div class="mt-6 text-sm text-gray-600 text-center">
+<div class="mt-6 text-sm text-gray-500 text-center">
 
 As students submit more summaries, the posterior concentrates around their true ability.
 The threshold **drops** for struggling students (more support) and **rises** for strong students (more challenge).
@@ -603,29 +617,27 @@ The Data Architecture Behind Personalization
 
 ```mermaid
 graph LR
-  subgraph Sources["Data Sources"]
-    A[Reading Telemetry]
-    B[NLP Scores]
-    C[Interaction Logs]
-  end
-  subgraph Processing["Processing"]
-    D[Bayesian Model]
-    E[Semantic Embeddings]
-    F[Streak Tracking]
-  end
-  subgraph Personalization["Personalization"]
-    G[Dynamic Thresholds]
-    H[Re-Reading Targets]
-    I["Gamification & Instructor Insights"]
-  end
-  A --> D
-  A --> E
-  B --> D
-  B --> E
-  C --> F
-  D --> G
-  E --> H
-  F --> I
+  SUM(Summaries) --> NLP(NLP Models)
+  CRI(Quick Questions) --> NLP
+  NLP --> SCORES(Score Histories)
+  SCORES --> BAYES(Bayesian Model) --> THRESH(Dynamic Thresholds)
+  SCORES --> STREAKS(Streak Tracking) --> GAMIF(Gamification)
+  NLP --> RR(Re-Reading Targets)
+  RT(Reading Telemetry) --> RR
+  RT --> DASH(Instructor Dashboard)
+  SCORES --> DASH
+
+  classDef input fill:#dbeafe,stroke:#3b82f6,color:#1e40af
+  classDef processing fill:#ede9fe,stroke:#8b5cf6,color:#5b21b6
+  classDef data fill:#ffedd5,stroke:#f97316,color:#9a3412
+  classDef method fill:#d1fae5,stroke:#10b981,color:#065f46
+  classDef output fill:#ccfbf1,stroke:#14b8a6,color:#0f766e
+
+  class SUM,CRI,RT input
+  class NLP processing
+  class SCORES data
+  class BAYES,STREAKS method
+  class THRESH,RR,GAMIF,DASH output
 ```
 
 ---
@@ -670,10 +682,12 @@ layout: center
 
 # Questions?
 
-langdon.holmes@vanderbilt.edu
+langdon.holmes@itell.ai · [itell.ai](https://itell.ai)
+
+<p class="text-sm text-gray-400 mt-8">We're exploring how adaptive textbooks can work across different learning contexts. If you're building ed-tech products or running training programs, we'd love to hear about your challenges — even a 30-minute conversation helps. Reach out anytime.</p>
 
 ---
-layout: end
+layout: center
 ---
 
 # LEAR Lab
@@ -681,11 +695,10 @@ layout: end
 Language, Education, and AI Research Lab · Vanderbilt University
 
 <div class="flex items-center justify-center gap-8">
-  <img src="/images/itell-logo.png" class="h-20" />
   <img src="/images/lear-lab-group.jpg" class="h-48 rounded shadow" />
 </div>
 
 <div class="flex items-center justify-center gap-6 mt-4">
-  <img src="/images/lear-photo-1.jpeg" class="h-32 rounded shadow" />
-  <img src="/images/lear-photo-2.jpeg" class="h-32 rounded shadow" />
+  <img src="/images/itell-logo.png" class="h-20" />
+  <img src="/images/lear-logo.jpeg" class="h-32 rounded shadow" />
 </div>
