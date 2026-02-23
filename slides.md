@@ -12,36 +12,62 @@ fonts:
   sans: Inter
   mono: Fira Code
   provider: google
+layout: intro
+class: title-slide-bg
 ---
 
-# Analytics and AI for Personalized Reading
+# Analytics and AI for<br/>Personalized Reading
 
 How Data Revolutionizes Learning with Intelligent Textbooks
 
-Langdon Holmes
+<div class="absolute bottom-8 left-12 text-sm text-gray-500">
+Langdon Holmes · LEAR Lab · Vanderbilt University
+</div>
 
-LEAR Lab · Vanderbilt University
-
-<div class="abs-br m-6">
-  <img src="/images/itell-logo.png" class="h-12" />
+<div class="absolute bottom-8 right-12">
+  <img src="/images/itell-logo-transparent.svg" class="h-10" />
 </div>
 
 ---
 layout: fact
+class: slide-enhanced-bg
 ---
 
-# 50K+
+# Opportunity
 
-summaries scored in iTELL to date
+<div class="i-lucide-lightbulb w-10 h-10 text-blue-400 opacity-40 absolute top-8 right-12" />
+
+Digital learning platforms generate millions of interactions — but most treat this data as a byproduct
 
 <v-clicks>
 
-- Digital learning platforms generate millions of interactions daily
 - Every click, scroll, keystroke, and summary creates a data point
-- Yet most platforms treat this data as a byproduct — not a resource
-- **The opportunity:** use learning analytics to personalize reading at scale
+- Yet few platforms use this data to personalize the learning experience
+- **What if we could close the loop** — using reading behavior and AI scoring to adapt in real time?
 
 </v-clicks>
+
+---
+class: slide-enhanced-bg
+---
+
+# Evidence for Intelligent Textbooks
+
+<div class="i-lucide-book-open w-10 h-10 text-blue-400 opacity-40 absolute top-8 right-12" />
+
+<v-clicks>
+
+- Students using iTELL showed increased learning gains vs. control group (Crossley et al., 2024)
+- NLP models provide real-time formative feedback on summaries, explaining 82% of content score variance (Morris et al., 2024)
+- Student engagement metrics (focus time, scrolling) predict writing performance (Choi et al., 2024)
+
+</v-clicks>
+
+<div class="mt-8 text-sm text-gray-500">
+
+More at [itell.ai/research](https://itell.ai/research)
+
+</div>
 
 ---
 layout: two-cols-header
@@ -84,19 +110,19 @@ layout: two-cols-header
 <div class="grid grid-cols-4 gap-4 mt-8">
 <v-clicks>
 <div class="border-2 border-blue-400 bg-blue-50 rounded-lg p-4 text-center dark:bg-blue-900/20">
-  <div class="text-3xl mb-2">📊</div>
+  <div class="i-lucide-chart-no-axes-combined icon-card-icon text-blue-500" />
   <h4 class="!mt-0">Dynamic Scoring Thresholds</h4>
 </div>
 <div class="border-2 border-purple-400 bg-purple-50 rounded-lg p-4 text-center dark:bg-purple-900/20">
-  <div class="text-3xl mb-2">🎯</div>
+  <div class="i-lucide-footprints icon-card-icon text-purple-500" />
   <h4 class="!mt-0">Targeted Remediation (STAIRS)</h4>
 </div>
 <div class="border-2 border-orange-400 bg-orange-50 rounded-lg p-4 text-center dark:bg-orange-900/20">
-  <div class="text-3xl mb-2">🏆</div>
+  <div class="i-lucide-flame icon-card-icon text-orange-500" />
   <h4 class="!mt-0">Performance-Driven Gamification</h4>
 </div>
 <div class="border-2 border-teal-400 bg-teal-50 rounded-lg p-4 text-center dark:bg-teal-900/20">
-  <div class="text-3xl mb-2">📈</div>
+  <div class="i-lucide-layout-dashboard icon-card-icon text-teal-500" />
   <h4 class="!mt-0">Instructor Analytics & Customization</h4>
 </div>
 </v-clicks>
@@ -117,9 +143,9 @@ Intelligent Textbooks for Enhanced Lifelong Learning
 
 <v-clicks>
 
-- Open-source platform for interactive digital textbooks
+- Open-source platform for interactive digital reading
 - Works with any text — pseudo-automatic generation of activities
-- AI-generated summaries, constructed-response items, and more
+- AI-generated summaries, Quick Questions, and more
 - Currently deployed in university courses across multiple institutions
 - Core activity: students write summaries scored by NLP models in real time
 
@@ -131,7 +157,16 @@ layout: center
 
 # Live Demo
 
-<a href="https://demo.itell.ai" target="_blank" class="text-2xl">demo.itell.ai ↗</a>
+<a href="https://civics.itell.ai" target="_blank" class="text-2xl">demo.itell.ai ↗</a>
+
+<v-clicks>
+
+- Reading a volume page with embedded activities
+- Answering a quick question and receiving real-time feedback
+- Interacting with the guide-on-the-suide
+- Seeing how the student dashboard reflects progress
+
+</v-clicks>
 
 ---
 layout: two-cols
@@ -141,11 +176,12 @@ layout: two-cols
 
 <v-clicks>
 
-- Students write summaries after each page of the textbook
-- ModernBERT-based NLP pipeline evaluates content coverage, language, and length
-- Real-time pass/fail scoring with actionable feedback drives all downstream personalization
-  - **Content score:** cosine similarity between summary and source embeddings
-  - **Language score:** coherence, grammar, and vocabulary metrics
+- Summary writing forces retrieval, organization, and integration of material (Dunlosky et al., 2013)
+- Students write summaries after each page, scored in real time
+- Actionable feedback drives all downstream personalization:
+  - **Content score:** ModernBERT model evaluating overall summary quality and coverage
+  - **Relevance score:** cosine similarity between summary and source embeddings
+  - **Engagement metrics:** word count, revision diff, and English language detection
 
 </v-clicks>
 
@@ -159,22 +195,28 @@ layout: two-cols
 layout: section
 ---
 
+<div class="i-lucide-chart-no-axes-combined w-12 h-12 text-blue-500 mb-4" />
+
 # Dynamic Scoring Thresholds
 
-Hierarchical Bayesian Modeling for Personalized Assessment
+<p class="text-gray-500 dark:text-gray-400 text-lg mt-2">Hierarchical Bayesian Modeling for Personalized Assessment</p>
 
+---
+class: slide-enhanced-bg
 ---
 
 # The Threshold Problem
 
+<div class="i-lucide-alert-triangle w-10 h-10 text-amber-400 opacity-40 absolute top-8 right-12" />
+
 <v-clicks>
 
-- Fixed passing threshold (e.g., 80%) seems reasonable — but fails in practice
-- Vygotsky's Zone of Proximal Development: learning happens at the right difficulty
-- Rosenshine's "80% optimal" applies to populations — not individuals
-- Score distributions vary dramatically across textbook volumes and cohorts
-- A threshold that challenges one student may be trivially easy — or impossible — for another
-- **We need thresholds that adapt to each learner's demonstrated ability**
+- Students must pass a summary to advance —> we need a passing threshold
+- Research suggests ~80% success rate is optimal for learning (Rosenshine, 2012)
+- But content scores aren't on a fixed scale: distributions shift across volumes and cohorts
+  - A cutoff that works for Business Law is meaningless for Intro Computing
+  - A threshold that challenges one student may be trivially easy or impossible for another
+- **The passing threshold must adapt to each volume and each learner**
 
 </v-clicks>
 
@@ -182,22 +224,18 @@ Hierarchical Bayesian Modeling for Personalized Assessment
 
 # Score Distributions by Volume
 
+Scores vary dramatically between volumes — but are consistent within one
+
 <div class="grid grid-cols-2 gap-4 mt-4">
   <div class="text-center">
     <img src="/images/score-dist-across-volumes.png" class="rounded shadow" />
-    <p class="text-sm text-gray-500 mt-2">Distribution varies by volume</p>
+    <p class="text-sm text-gray-500 mt-2">Between volumes: no single cutoff fits all</p>
   </div>
   <div class="text-center">
     <img src="/images/score-dist-within-volume.png" class="rounded shadow" />
-    <p class="text-sm text-gray-500 mt-2">Different cohorts, different distributions</p>
+    <p class="text-sm text-gray-500 mt-2">Within a volume: pages cluster tightly — stable enough to model</p>
   </div>
 </div>
-
-<!--
-Score distribution varies greatly between volume+cohort pairs but does not vary greatly between pages within a single volume+cohort pair.
-
-And across same volume (see computing 24-25)
--->
 
 ---
 
@@ -264,8 +302,12 @@ Business-law looks a little wonky too. Takes a while to get to 80%.
 -->
 
 ---
+class: slide-enhanced-bg
+---
 
 # Issues in Practice
+
+<div class="i-lucide-bug w-10 h-10 text-red-400 opacity-40 absolute top-8 right-12" />
 
 <v-clicks>
 
@@ -278,7 +320,10 @@ Business-law looks a little wonky too. Takes a while to get to 80%.
 
 <v-click>
 
-**Solution: Exponential Decay Weighting**
+<div class="solution-callout flex items-start gap-2">
+  <div class="i-lucide-circle-check-big w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+  <div><strong>Solution: Exponential Decay Weighting</strong></div>
+</div>
 
 </v-click>
 
@@ -304,7 +349,9 @@ Adding exponential decay for k, alpha, and beta parameters.
 
 # Summary: Dynamic Scoring Thresholds
 
-<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<div class="i-lucide-chart-no-axes-combined w-8 h-8 text-blue-300 opacity-30 absolute top-8 right-12" />
+
+<div class="summary-grid-scoring grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
 <v-clicks every="2">
 <div class="font-bold text-blue-600">Data Source</div>
 <div>Student summary scores nested within volumes</div>
@@ -323,9 +370,11 @@ Adding exponential decay for k, alpha, and beta parameters.
 layout: section
 ---
 
+<div class="i-lucide-footprints w-12 h-12 text-purple-500 mb-4" />
+
 # When Learners Struggle
 
-Targeting Knowledge Gaps Through Strategic Remediation
+<p class="text-gray-500 dark:text-gray-400 text-lg mt-2">Targeting Knowledge Gaps Through Strategic Remediation</p>
 
 ---
 
@@ -355,10 +404,12 @@ Strategic Thinking and Interactive Reading Support
 
 - Triggered when a student fails a summary attempt
 - Directs student to a **specific chunk** of the page
-- Structured dialogue: SERT question framework
-  - Summarize → Explain → Relate → Test
-- AI-generated questions about the targeted content
-- Scaffolded re-reading rather than passive re-reading
+- Structured dialogue guides deeper processing (SERT framework):
+  - **Summarize** — restate the key idea (retrieval)
+  - **Explain** — articulate *why* it works (elaboration)
+  - **Relate** — connect to prior knowledge (integration)
+  - **Test** — apply the concept (transfer)
+- AI-generated questions scaffold active re-reading
 
 </v-clicks>
 
@@ -465,7 +516,9 @@ Example: a student's reading data for one page (4 chunks)
 
 # Summary: Targeted Re-Reading
 
-<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<div class="i-lucide-footprints w-8 h-8 text-purple-300 opacity-30 absolute top-8 right-12" />
+
+<div class="summary-grid-remediation grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
 <v-clicks every="2">
 <div class="font-bold text-blue-600">Data Source</div>
 <div>Reading telemetry + NLP content embeddings</div>
@@ -484,9 +537,11 @@ Example: a student's reading data for one page (4 chunks)
 layout: section
 ---
 
+<div class="i-lucide-flame w-12 h-12 text-orange-500 mb-4" />
+
 # Sustaining Engagement Through Data
 
-Gamification Driven by Performance Analytics
+<p class="text-gray-500 dark:text-gray-400 text-lg mt-2">Gamification Driven by Performance Analytics</p>
 
 ---
 layout: two-cols
@@ -498,7 +553,7 @@ layout: two-cols
 
 - Performance streaks unlock adaptive assessment behavior:
   - **Summary streak:** consecutive passes allow skipping summaries
-  - **CRI streak:** correct answers reduce constructed-response frequency
+  - **QQ streak:** correct answers reduce Quick Question frequency
 - Rewards consistent performance — not just single high scores
 - Streak resets on failure, maintaining challenge level
 - Data-driven: thresholds for streaks calibrated from population data
@@ -509,7 +564,7 @@ layout: two-cols
 
 <div class="flex flex-col gap-4 mt-12 ml-4">
   <img src="/images/streak-summary.png" class="rounded shadow" />
-  <img src="/images/streak-cri.png" class="rounded shadow" />
+  <img src="/images/streak-qq.png" class="rounded shadow" />
 </div>
 
 ---
@@ -531,7 +586,9 @@ layout: two-cols
 
 # Summary: Gamification
 
-<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<div class="i-lucide-flame w-8 h-8 text-orange-300 opacity-30 absolute top-8 right-12" />
+
+<div class="summary-grid-gamification grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
 <v-clicks every="2">
 <div class="font-bold text-blue-600">Data Source</div>
 <div>Consecutive performance streaks + multi-metric scores</div>
@@ -550,9 +607,11 @@ layout: two-cols
 layout: section
 ---
 
+<div class="i-lucide-refresh-cw w-12 h-12 text-teal-500 mb-4" />
+
 # Closing the Loop
 
-Instructor-Facing Analytics and Customization
+<p class="text-gray-500 dark:text-gray-400 text-lg mt-2">Instructor-Facing Analytics and Customization</p>
 
 ---
 layout: image-right
@@ -563,7 +622,7 @@ image: /images/content-authoring.png
 
 <v-clicks>
 
-- Content management system for textbook configuration
+- Content management system for volume configuration
 - Feature toggles: enable/disable personalization features per class
   - Summary requirements, STAIRS activation, gamification settings
 - Instructors tailor the experience to their pedagogical goals
@@ -588,7 +647,9 @@ Any doubts about using Adam's researcher dashboard here? I think it's fine.
 
 # Summary: Instructor Dashboard
 
-<div class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
+<div class="i-lucide-layout-dashboard w-8 h-8 text-teal-300 opacity-30 absolute top-8 right-12" />
+
+<div class="summary-grid-instructor grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 mt-4">
 <v-clicks every="2">
 <div class="font-bold text-blue-600">Data Source</div>
 <div>Aggregated student performance and engagement data</div>
@@ -607,9 +668,11 @@ Any doubts about using Adam's researcher dashboard here? I think it's fine.
 layout: section
 ---
 
+<div class="i-lucide-puzzle w-12 h-12 text-blue-500 mb-4" />
+
 # Putting It All Together
 
-The Data Architecture Behind Personalization
+<p class="text-gray-500 dark:text-gray-400 text-lg mt-2">The Data Architecture Behind Personalization</p>
 
 ---
 
@@ -618,7 +681,7 @@ The Data Architecture Behind Personalization
 ```mermaid
 graph LR
   SUM(Summaries) --> NLP(NLP Models)
-  CRI(Quick Questions) --> NLP
+  QQ(Quick Questions) --> NLP
   NLP --> SCORES(Score Histories)
   SCORES --> BAYES(Bayesian Model) --> THRESH(Dynamic Thresholds)
   SCORES --> STREAKS(Streak Tracking) --> GAMIF(Gamification)
@@ -633,7 +696,7 @@ graph LR
   classDef method fill:#d1fae5,stroke:#10b981,color:#065f46
   classDef output fill:#ccfbf1,stroke:#14b8a6,color:#0f766e
 
-  class SUM,CRI,RT input
+  class SUM,QQ,RT input
   class NLP processing
   class SCORES data
   class BAYES,STREAKS method
@@ -641,38 +704,83 @@ graph LR
 ```
 
 ---
+class: slide-enhanced-bg
+---
 
 # What We've Learned
 
+<div class="i-lucide-graduation-cap w-10 h-10 text-blue-400 opacity-40 absolute top-8 right-12" />
+
 <v-clicks>
 
-- **Personalization requires multiple data signals, not just scores**
+- <span class="i-lucide-layers inline-block w-4 h-4 text-blue-500 mr-1 align-middle" /> **Personalization requires multiple data signals, not just scores**
   - Reading behavior, content semantics, and performance history each tell a different story
-- **Bayesian approaches handle the cold-start problem gracefully**
+- <span class="i-lucide-thermometer inline-block w-4 h-4 text-purple-500 mr-1 align-middle" /> **Bayesian approaches handle the cold-start problem gracefully**
   - New students get sensible defaults that quickly adapt
-- **Semantic analysis enables targeted rather than generic remediation**
+- <span class="i-lucide-target inline-block w-4 h-4 text-orange-500 mr-1 align-middle" /> **Semantic analysis enables targeted rather than generic remediation**
   - Directing students to specific content is more effective than "re-read everything"
-- **Gamification works best when driven by real performance data**
+- <span class="i-lucide-trophy inline-block w-4 h-4 text-amber-500 mr-1 align-middle" /> **Gamification works best when driven by real performance data**
   - Rewards tied to demonstrated mastery reinforce learning, not just engagement
-- **Instructors need analytics to close the personalization loop**
+- <span class="i-lucide-layout-dashboard inline-block w-4 h-4 text-teal-500 mr-1 align-middle" /> **Instructors need analytics to close the personalization loop**
   - The best AI adaptations still benefit from human oversight and customization
 
 </v-clicks>
 
 ---
+class: slide-enhanced-bg
+---
 
-# Plans for Deeper Personalization
+# Impact So Far
+
+<div class="i-lucide-trending-up w-10 h-10 text-green-400 opacity-40 absolute top-8 right-12" />
 
 <v-clicks>
 
-- **LexTORY:** adaptive vocabulary assessment and training
+- **Demonstrated learning gains** in peer-reviewed studies — students using iTELL outperform static materials
+- **Comprehension boost from AI feedback** — real-time scoring improves outcomes vs. reading without feedback
+- Deployed across **5 partner institutions** including Georgia Tech, Vanderbilt, and TCSG
+  - University courses in nursing, programming, business law, and more
+- **Workforce training** focus — platform designed to transform static training documents into interactive learning
+
+</v-clicks>
+
+---
+class: slide-enhanced-bg
+---
+
+# Evaluation & Open Questions
+
+<div class="i-lucide-flask-conical w-10 h-10 text-purple-400 opacity-40 absolute top-8 right-12" />
+
+<v-clicks>
+
+- **Planned evaluation:** A/B testing of personalization features once we have a suitable student population
+  - Compare adaptive vs. fixed thresholds, STAIRS vs. generic remediation
+- **Key equity question:** which students benefit most from personalization?
+  - Do adaptive thresholds help struggling students without holding back strong ones?
+  - Does STAIRS disproportionately help (or burden) particular groups?
+- Early indicators suggest personalization narrows performance gaps — but rigorous evaluation is needed
+
+</v-clicks>
+
+---
+class: slide-enhanced-bg
+---
+
+# Plans for Deeper Personalization
+
+<div class="i-lucide-rocket w-10 h-10 text-blue-400 opacity-40 absolute top-8 right-12" />
+
+<v-clicks>
+
+- **LexTORY:** current models don't account for vocabulary level — adaptive vocabulary assessment fills this gap
   - Real-time lexical profiling integrated into reading activities
-- **C-tests:** gap-fill assessments generated from textbook content
-  - Efficiently diagnose language proficiency at the word level
-- **Self-report instruments:** motivation, self-regulation, strategy use
-  - Combine behavioral data with learner self-perception
-- **Richer learner models** integrating all signals
-  - Moving toward a holistic learner profile that evolves across courses
+- **C-tests:** summary scores measure holistic comprehension but miss word-level language proficiency
+  - Gap-fill assessments generated from volume content diagnose specific weaknesses
+- **Self-report instruments:** behavioral data alone can't capture motivation or strategy use
+  - Combine observed behavior with learner self-perception for richer models
+- **Richer learner models** integrating all signals into a holistic profile
+  - Moving toward a learner model that evolves across courses and volumes
 
 </v-clicks>
 
@@ -684,7 +792,11 @@ layout: center
 
 langdon.holmes@itell.ai · [itell.ai](https://itell.ai)
 
-<p class="text-sm text-gray-400 mt-8">We're exploring how adaptive textbooks can work across different learning contexts. If you're building ed-tech products or running training programs, we'd love to hear about your challenges — even a 30-minute conversation helps. Reach out anytime.</p>
+<p class="text-sm text-gray-400 mt-8">We're exploring how adaptive texts can work across different learning contexts. If you're building ed-tech products or running training programs, we'd love to hear about your challenges — even a 30-minute conversation helps. Reach out anytime.</p>
+
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-8">
+  <img src="/images/itell-logo-transparent.svg" class="h-12" />
+</div>
 
 ---
 layout: center
