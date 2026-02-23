@@ -41,7 +41,7 @@ Digital learning platforms generate millions of interactions — but most treat 
 
 <v-clicks>
 
-- Every click, scroll, keystroke, and summary creates a data point
+- Every click, scroll, and learner input creates a data point
 - Yet few platforms use this data to personalize the learning experience
 - **What if we could close the loop** — using reading behavior and AI scoring to adapt in real time?
 
@@ -51,21 +51,21 @@ Digital learning platforms generate millions of interactions — but most treat 
 class: slide-enhanced-bg
 ---
 
-# Evidence for Intelligent Textbooks
+# Evidence for Interactive Learning
 
 <div class="i-lucide-book-open w-10 h-10 text-blue-400 opacity-40 absolute top-8 right-12" />
 
 <v-clicks>
 
 - Students using iTELL showed increased learning gains vs. control group (Crossley et al., 2024)
-- NLP models provide real-time formative feedback on summaries, explaining 82% of content score variance (Morris et al., 2024)
+- NLP models provide real-time formative feedback, explaining 82% of summary quality variance (Morris et al., 2024)
 - Student engagement metrics (focus time, scrolling) predict writing performance (Choi et al., 2024)
 
 </v-clicks>
 
 <div class="mt-8 text-sm text-gray-500">
 
-More at [itell.ai/research](https://itell.ai/research)
+  More at [itell.ai/research](https://itell.ai/research)
 
 </div>
 
@@ -81,10 +81,10 @@ layout: two-cols-header
 <h3 class="text-red-600 !mt-0">Static Platform</h3>
 
 <ul style="list-style: none; margin-left: 0; padding-left: 0;">
-<li class="!pl-0 !ml-0">✗ Same passing threshold for everyone</li>
+<li class="!pl-0 !ml-0">✗ Same experience for everyone</li>
 <li class="!pl-0 !ml-0">✗ Generic "re-read the page" remediation</li>
-<li class="!pl-0 !ml-0">✗ No feedback on engagement quality</li>
-<li class="!pl-0 !ml-0">✗ Instructor sees only final grades</li>
+<li class="!pl-0 !ml-0">✗ Not adaptive to engagement quality</li>
+<li class="!pl-0 !ml-0">✗ Instructor sees only completion status</li>
 </ul>
 </div>
 
@@ -95,7 +95,7 @@ layout: two-cols-header
 <h3 class="text-green-600 !mt-0">Adaptive Platform</h3>
 
 <ul style="list-style: none; margin-left: 0; padding-left: 0;">
-<li class="!pl-0 !ml-0">✓ Dynamic thresholds based on learner history</li>
+<li class="!pl-0 !ml-0">✓ Dynamic experience based on learner profile</li>
 <li class="!pl-0 !ml-0">✓ Targeted re-reading of specific content</li>
 <li class="!pl-0 !ml-0">✓ Gamification driven by real performance</li>
 <li class="!pl-0 !ml-0">✓ Rich analytics for instructor decisions</li>
@@ -139,15 +139,14 @@ image: /images/itell-screenshot.png
 
 # iTELL
 
-Intelligent Textbooks for Enhanced Lifelong Learning
+Intelligent Texts for Enhanced Lifelong Learning
 
 <v-clicks>
 
-- Open-source platform for interactive digital reading
-- Works with any text — pseudo-automatic generation of activities
-- AI-generated summaries, Quick Questions, and more
-- Currently deployed in university courses across multiple institutions
-- Core activity: students write summaries scored by NLP models in real time
+- Digital platform for interactive reading
+- Works with any text: automatically generated
+- Learning activities: Summaries, Quick Questions, and more
+- Students generate knowledge and receive real-time feedback
 
 </v-clicks>
 
@@ -312,10 +311,8 @@ class: slide-enhanced-bg
 <v-clicks>
 
 - **Initial assumption:** student scores are i.i.d. (independent and identically distributed)
-- **Reality:** scores within a session are correlated (test data contamination)
-  - Students learn what the model rewards and adjust strategy within a volume
-- Early scores are more informative than later (re-attempt) scores
-
+- **Reality:** scores within a deployment drift over time
+  - Students who start reading early are different from those who start later
 </v-clicks>
 
 <v-click>
@@ -329,7 +326,7 @@ class: slide-enhanced-bg
 
 <v-clicks>
 
-- Recent attempts weighted more
+- Effectively caps how confident the algorithm can get, so it always remain adaptive to recent history
 - Decay parameter controls how quickly old scores lose influence
 - This produces more stable and pedagogically valid thresholds
 
@@ -358,7 +355,7 @@ Adding exponential decay for k, alpha, and beta parameters.
 <div class="font-bold text-purple-600">Method</div>
 <div>Hierarchical Bayesian model with Beta conjugate updates</div>
 <div class="font-bold text-orange-600">Challenge</div>
-<div>Non-i.i.d. scores from test contamination</div>
+<div>Non-i.i.d. scores from trends in scoring over time</div>
 <div class="font-bold text-green-600">Solution</div>
 <div>Exponential decay weighting of repeated attempts</div>
 <div class="font-bold text-teal-600">Outcome</div>
@@ -387,7 +384,7 @@ layout: section
 - What if we could identify the **specific content** the student missed?
 - **Goal:** analyze both what the student wrote and how they read
   - Compare summary embeddings to individual text chunks
-  - Track reading behavior: time on page, scroll depth, focus patterns
+  - Track reading behavior: focus patterns
 - Direct the student to the most relevant passage for re-reading
 
 </v-clicks>
@@ -436,29 +433,28 @@ Strategic Thinking and Interactive Reading Support
 
 # Targeted Re-Reading Algorithm
 
-For each chunk of the page, compute:
+For each chunk $i$ and learner $j$, compute:
 
 <v-clicks>
 
-- **FocusWeight:** time spent reading × scroll interactions (normalized)
-- **Similarity:** cosine similarity between summary embedding and chunk embedding
-- **Prior mastery:** whether the student passed this content in prior attempts
+- **FocusWeight:** time spent reading, normalized by chunk length
+- **Similarity:** cosine similarity between summary and chunk embeddings
+- **Mastery:** whether the student passed a quick question for that chunk
 
 </v-clicks>
 
 <v-click>
 
-**Selection rule:** rank chunks by gap score
+$$
+\begin{aligned}
+\text{FocusWeight}_{ij} &= \frac{\text{FocusTime}_{ij}}{\text{WordCount}_i} \\[4pt]
+\text{Similarity}_{ij} &= \cos(\vec{\text{Summary}}_j,\;\vec{\text{Chunk}}_i) \\[4pt]
+\text{Mastery}_{ij} &= \mathbb{1}[\text{PassedQQ}_{ij}] \\[8pt]
+\text{GapScore}_{ij} &= \text{FocusWeight}_{ij} \cdot \text{Similarity}_{ij} + \text{Mastery}_{ij}
+\end{aligned}
+$$
 
-$$\text{GapScore}_i = (1 - \text{Similarity}_i) \times (1 - \text{FocusWeight}_i)$$
-
-High gap + low engagement = highest priority for re-reading
-
-</v-click>
-
-<v-click>
-
-Chunks where the student has already demonstrated mastery are excluded.
+**Selection:** reread the chunk with the lowest GapScore
 
 </v-click>
 
@@ -472,45 +468,50 @@ Example: a student's reading data for one page (4 chunks)
   <thead>
     <tr class="border-b-2">
       <th class="text-left p-2">Chunk</th>
-      <th class="text-right p-2">FocusWeight</th>
-      <th class="text-right p-2">Similarity</th>
-      <th class="text-right p-2">Gap Score</th>
+      <th class="text-center p-2">FocusWeight</th>
+      <th class="text-center p-2">Similarity</th>
+      <th class="text-center p-2">Mastery</th>
+      <th class="text-center p-2">GapScore</th>
       <th class="text-center p-2">Selected?</th>
     </tr>
   </thead>
   <tbody>
     <tr class="border-b">
       <td class="p-2">S1: Intro & Definitions</td>
-      <td class="text-right p-2">0.82</td>
-      <td class="text-right p-2">0.71</td>
-      <td class="text-right p-2">0.05</td>
+      <td class="text-center p-2">0.82</td>
+      <td class="text-center p-2">0.71</td>
+      <td class="text-center p-2">1</td>
+      <td class="text-center p-2">1.58</td>
       <td class="text-center p-2"></td>
     </tr>
     <tr class="border-b bg-yellow-50 dark:bg-yellow-900/20 font-semibold">
       <td class="p-2">S2: Core Mechanism</td>
-      <td class="text-right p-2">0.15</td>
-      <td class="text-right p-2">0.23</td>
-      <td class="text-right p-2">0.65</td>
+      <td class="text-center p-2">0.15</td>
+      <td class="text-center p-2">0.23</td>
+      <td class="text-center p-2">0</td>
+      <td class="text-center p-2">0.03</td>
       <td class="text-center p-2">★</td>
     </tr>
     <tr class="border-b">
       <td class="p-2">S3: Applications</td>
-      <td class="text-right p-2">0.61</td>
-      <td class="text-right p-2">0.55</td>
-      <td class="text-right p-2">0.18</td>
+      <td class="text-center p-2">0.61</td>
+      <td class="text-center p-2">0.55</td>
+      <td class="text-center p-2">0</td>
+      <td class="text-center p-2">0.34</td>
       <td class="text-center p-2"></td>
     </tr>
     <tr class="border-b">
       <td class="p-2">S4: Summary Points</td>
-      <td class="text-right p-2">0.43</td>
-      <td class="text-right p-2">0.68</td>
-      <td class="text-right p-2">0.14</td>
+      <td class="text-center p-2">0.43</td>
+      <td class="text-center p-2">0.68</td>
+      <td class="text-center p-2">1</td>
+      <td class="text-center p-2">1.29</td>
       <td class="text-center p-2"></td>
     </tr>
   </tbody>
 </table>
 
-<p class="text-sm text-gray-500 mt-4">S2 selected: the student barely read it (low FocusWeight) and their summary barely covered it (low Similarity). Gap Score = (1 − Similarity) × (1 − FocusWeight).</p>
+<p class="text-sm text-gray-500 mt-4">S2 selected: lowest GapScore — the student barely read it and their summary barely covered it, with no prior mastery. S1 and S4 are effectively excluded by the Mastery term.</p>
 
 ---
 
@@ -523,7 +524,7 @@ Example: a student's reading data for one page (4 chunks)
 <div class="font-bold text-blue-600">Data Source</div>
 <div>Reading telemetry + NLP content embeddings</div>
 <div class="font-bold text-purple-600">Method</div>
-<div>FocusWeight × Similarity gap scoring per chunk</div>
+<div>GapScore combining FocusWeight, Similarity, and Mastery per chunk</div>
 <div class="font-bold text-orange-600">Challenge</div>
 <div>Selecting the right content, not just any content</div>
 <div class="font-bold text-green-600">Solution</div>
@@ -599,7 +600,7 @@ layout: two-cols
 <div class="font-bold text-green-600">Solution</div>
 <div>Data-driven rewards tied to demonstrated mastery</div>
 <div class="font-bold text-teal-600">Outcome</div>
-<div>Engagement mechanics that reinforce — not replace — learning</div>
+<div>Engagement mechanics that reinforce learning</div>
 </v-clicks>
 </div>
 
@@ -623,7 +624,7 @@ image: /images/content-authoring.png
 <v-clicks>
 
 - Content management system for volume configuration
-- Feature toggles: enable/disable personalization features per class
+- Feature toggles: enable/disable personalization features
   - Summary requirements, STAIRS activation, gamification settings
 - Instructors tailor the experience to their pedagogical goals
 - Human-in-the-loop: AI adapts, but instructors set boundaries
@@ -773,14 +774,13 @@ class: slide-enhanced-bg
 
 <v-clicks>
 
-- **LexTORY:** current models don't account for vocabulary level — adaptive vocabulary assessment fills this gap
-  - Real-time lexical profiling integrated into reading activities
-- **C-tests:** summary scores measure holistic comprehension but miss word-level language proficiency
-  - Gap-fill assessments generated from volume content diagnose specific weaknesses
+- **LexTORY:** current models don't account for language proficiency
+  - A language proficiency profile at onboarding couold power richer learner models
+- **Cloze:** summaries elicit the generation effect, but can become burdensome with many pages
+  - Gap-fill exercises offer a lighter-touch alternative
 - **Self-report instruments:** behavioral data alone can't capture motivation or strategy use
   - Combine observed behavior with learner self-perception for richer models
-- **Richer learner models** integrating all signals into a holistic profile
-  - Moving toward a learner model that evolves across courses and volumes
+- **Richer learner models** integrating all signals into a holistic profile and moving toward a learner model that evolves across courses and volumes.
 
 </v-clicks>
 
@@ -790,9 +790,11 @@ layout: center
 
 # Questions?
 
-langdon.holmes@itell.ai · [itell.ai](https://itell.ai)
+langdon.holmes@vanderbilt.edu
 
-<p class="text-sm text-gray-400 mt-8">We're exploring how adaptive texts can work across different learning contexts. If you're building ed-tech products or running training programs, we'd love to hear about your challenges — even a 30-minute conversation helps. Reach out anytime.</p>
+hello@itell.ai · [itell.ai](https://itell.ai)
+
+<p class="text-sm text-gray-400 mt-8">We're exploring how adaptive texts can work across different learning contexts. If you're building ed-tech products or running training programs, we'd love to hear about your challenges — even a 30-minute conversation helps!</p>
 
 <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-8">
   <img src="/images/itell-logo-transparent.svg" class="h-12" />
